@@ -8,7 +8,7 @@ const PORT = process.env.PORT || 8000;
 
 const redis = new Redis(process.env.REDIS_URL || 'redis://localhost:6379');
 
-app.get("/", (req, res)=>{
+app.get("/", (req, res) => {
     res.json({
         message: "Welcome to Redis Learning journey"
     })
@@ -21,11 +21,11 @@ app.get("/redis", async (req, res) => {
     });
 });
 
-app.get("/mongo", async(req, res)=>{
+app.get("/mongo", async (req, res) => {
     const url = process.env.MONGO_URL || 'mongodb://localhost:27017/redis_DB'
 
-    if(mongoose.connection.readyState === 0){
-        await mongoose.connect (url)
+    if (mongoose.connection.readyState === 0) {
+        await mongoose.connect(url)
     }
 
     res.json({
@@ -34,6 +34,6 @@ app.get("/mongo", async(req, res)=>{
     });
 });
 
-app.listen(8000, ()=>{
+app.listen(8000, () => {
     console.log(`Your Server is running\nCheck on link : http://localhost:${PORT}`)
 });
